@@ -242,6 +242,7 @@ File -> Print -> Print to File (PDF) [So all syntax will be highlighted]
 1. when plotting multiple figures : `plt.show()` can cause some fig BEFORE the current one not to have the proper axis label.   
 Explanation : plt is a global name meaning it is the same for all figures. Use it carefully. Actually I don't need it when using spyder <= figures just come out in console not pop out in another window.
 2. spyder cannot have animation as far as I know : [system monitor](https://matplotlib.org/gallery/specialty_plots/system_monitor.html). Need to run this without spyder.
+3. plot with no-filled markers : `markerfacecolor='none'`
 
 ## sources
 Resources from [Nicolas P. Rougier](http://www.labri.fr/perso/nrougier/teaching/matplotlib/)
