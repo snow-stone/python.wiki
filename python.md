@@ -3,10 +3,12 @@
 - [sources](#sources)
 - [basic types](#basic-types)
 - [MY NOTES](#my-notes)
+  - [\_\_main\_\_](#__main__)
   - [keyword global](#keyword-global)
   - [system](#system)
   - [list](#list)
   - [numpy.ndarray](#numpyndarray)
+  - [mpi4py](#mpi4py)
 - [debug](#debug)
 - [module](#module)
   - [module search path](#module-search-path)
@@ -15,12 +17,13 @@
   - [run a script](#run-a-script)
 - [Anaconda](#anaconda)
 - [spyder](#spyder)
+  - [some error](#some-error)
+  - [3d plot and animation](#3d-plot-and-animation)
   - [print to pdf](#print-to-pdf)
 - [matplotlib](#matplotlib)
   - [NOTE](#note)
   - [sources](#sources)
   - [trick](#trick)
-
 
 
 # sources
@@ -233,7 +236,10 @@ $ conda list --revisions
 
 
 # spyder
-When encounter some complicated not very comprehensive errors, consider restart session for spyder. This worked for me one time on Error `TypeError: 'str' object is not callable`
+## some error
+When encounter some complicated not very comprehensive errors, consider restart session for spyder. This worked for me one time on Error `TypeError: 'str' object is not callable`  
+## 3d plot and animation 
+Plot on spyder cannot be rotated (for 2d plot, there is no such possibility while it is possible in 3D case. Ex: 3d countour plot) because it is supposed to output in the window (which is a console) so not a real environment for figure display. Well when running this script **outside spyder**, you'll get a window just for figure display and this can be rotated if it's a 3d plot. It can be animated if it is an animation. For the exact same reason, spyder cannot do animation inside. It will just output one image. 
 ## print to pdf
 File -> Print -> Print to File (PDF) [So all syntax will be highlighted]
 
