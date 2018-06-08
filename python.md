@@ -21,6 +21,9 @@
   - [3d plot and animation](#3d-plot-and-animation)
   - [print to pdf](#print-to-pdf)
 - [matplotlib](#matplotlib)
+  - [interactive or not](#interactive-or-not)
+  - [Backend](#backend)
+  - [scatter](#scatter)
   - [NOTE](#note)
   - [sources](#sources)
   - [trick](#trick)
@@ -56,6 +59,7 @@ Dictionaries can be created by placing a comma-separated list of key: value pair
 
 
 # MY NOTES
+
 ## \_\_main\_\_
 [what does if `"__name__"` == `"__main__"` do](https://stackoverflow.com/questions/419163/what-does-if-name-main-do)
 
@@ -244,6 +248,34 @@ Plot on spyder cannot be rotated (for 2d plot, there is no such possibility whil
 File -> Print -> Print to File (PDF) [So all syntax will be highlighted]
 
 # matplotlib
+## interactive or not
+Question: Can I use `matplotlib` interactively ?   
+Quick answer: Yes, as long as you enable "interactive".   
+```bash
+$ python
+>>> execfile('somescript.py')  # doing things in this way, if it is a script to plot. Command is not in your hands
+#   This is the way you may want to proceed
+>>> import matplotlib.pyplot as plt
+>>> plt.ion()
+>>> plt(x,x)      # with x pre-defined. After plot, you have the right to proceed.
+>>> plt(x,2*x)    # Right after the first figure (x,x) the second is automatically added to the same figure which means "this is working interactively/dynamically".
+
+$ ipython
+In [1]: run somescript.py # same, if it is a script to plot. Command is not in your hands after execution.
+
+In [2]: %matplotlib       # this is the cure
+```
+
+## Backend
+From my understanding : this is where we define how to output figure.   
+1. If proceeding a lot of figures, you don't want to do it interactively and you may be working on a machine without graphic card. `fig.save()` will throw error `Cannot display...` on this machine. What do you need to do then?   
+=> add `plt.use('Agg')`
+2. jupyter plotting
+jupyter will plot the figure in the `notebook` inline when being indicated `%matplotlib inline`
+
+## scatter
+出来的图不仅鼠标的位置能指出坐标，鼠标按键还可以(interactively)输出object，所以可以在scatter图已经话画出来的情况下选两个点画条线，选两个点算个斜率并加在散点图上去via annoation. （实验室的TP_matplotlib里面issue就有这一项）
+
 ## NOTE
 1. when plotting multiple figures : `plt.show()` can cause some fig BEFORE the current one not to have the proper axis label.   
 Explanation : plt is a global name meaning it is the same for all figures. Use it carefully. Actually I don't need it when using spyder <= figures just come out in console not pop out in another window.
