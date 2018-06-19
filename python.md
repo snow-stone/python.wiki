@@ -29,6 +29,7 @@
     - [sources](#sources)
     - [trick](#trick)
 - [MY NOTES](#my-notes)
+  - [NotToDo](#nottodo)
   - [\_\_main\_\_](#__main__)
   - [keyword global](#keyword-global)
   - [system](#system)
@@ -198,6 +199,9 @@ ax.legend(...)
 ```
 
 # MY NOTES
+## NotToDo
+1. module name cannot be imported as `10D_5Dforced`. Do not begin with number -> syntax error
+
 ## \_\_main\_\_
 [what does if `"__name__"` == `"__main__"` do](https://stackoverflow.com/questions/419163/what-does-if-name-main-do)
 
