@@ -289,7 +289,8 @@ data1=data[data[:,1].argsort()] # sort by data's 2nd colon and return a 2darray
 # f(r) = f(1-x)
 # explanation :
 
-# x is an uniform serie from 0 to 1
+# x is an uniform serie from 0 to 1   
+# 均匀非常重要，如果不均匀即使对称，那么即使x倒序，y(与正序相对应)不变，画出来的ax.plot(x[::-1],y)会完全错位。例如x=[-2, -1, 0, 0.5, 1, 1.5, 2]，不均匀在这里是关键
 #    math(but not true)    python             or just look at x[0]
 # or x   = [0, 1]          [0,  1]               x[0] = 0
 #   -x   = [-1,0]          [0, -1]              -x[0] = -0 = 0
